@@ -8,7 +8,7 @@ agent: build-engineer
 
 **Actions:**
 1. `git rev-parse --is-inside-work-tree`; run `git init` only if this is not a repository.
-2. Ensure `.gitignore` contains `node_modules/`, `build/`, `coverage/`, `.env`, `*.log`; append only missing lines.
+2. Read `.gitignore` line by line, ignoring surrounding spaces and CR. Required entries: `node_modules/`, `build/`, `coverage/`, `.env`, `*.log`. Append only entries that are absent. If none are absent, do not write to the file at all.
 3. `git status --short --branch`.
 
 **Files:** `.gitignore`.
